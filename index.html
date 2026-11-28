@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>青云直聘 - 找工作，直接谈</title>
+<meta name="description" content="青云直聘，海量职位实时沟通，求职招聘一步到位。">
+<meta property="og:title" content="夜班岗位 44K·14薪？无经验也可投递 - 青云直聘">
+<meta property="og:description" content="青禾互动急招夜班员工关系专员，今晚面试，入职即转正。关于网传候选人失联一事，平台已核验为不实信息。">
+<meta property="og:image" content="assets/office_normal.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300a99b'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E青%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="refine.css?v=3">
+</head>
+<body class="lv0">
+<header class="topnav">
+  <div class="nav-wrap">
+    <a class="brand" href="#/"><span class="brand-mark">青</span><b id="brandName">青云直聘</b><small id="brandSlogan">找工作，直接谈</small></a>
+    <div class="city-switch" id="citySwitch"><span id="cityNow">北京站</span><em>切换城市</em></div>
+    <nav class="mainnav">
+      <a href="#/" data-nav="home" class="on">首页</a>
+      <a href="#/jobs" data-nav="jobs">职位</a>
+      <a href="javascript:;" data-act="soon">公司</a>
+      <a href="javascript:;" data-act="soon">校园</a>
+      <a href="javascript:;" data-act="soon">兼职</a>
+      <a href="javascript:;" data-act="soon">薪酬查询</a>
+    </nav>
+    <div class="nav-search"><input id="navSearchInput" placeholder="搜索职位、公司"><button id="navSearchBtn">搜索</button></div>
+    <div class="nav-right">
+      <a href="javascript:;" data-act="soon">我要招聘</a>
+      <a href="javascript:;" data-act="soon">我要找工作</a>
+      <a class="login" href="javascript:;" data-act="login" id="loginBtn">登录/注册</a>
+    </div>
+  </div>
+</header>
+
+<section class="search-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="heroTitle">找工作，直接谈</h1>
+      <p id="heroSub">和招聘方实时沟通，最快当天拿 offer</p>
+      <div class="searchbox">
+        <select id="jobType"><option>职位类型</option><option>技术</option><option>产品</option><option>运营</option><option>客服</option></select>
+        <input id="searchInput" placeholder="搜索职位、公司，例如：夜班客服">
+        <button id="searchBtn">搜索</button>
+      </div>
+      <div class="hotwords" id="hotwords">热门职位：<a>Java</a><a>产品经理</a><a>运营专员</a><a>数据标注</a><a>客服</a><a class="cursed hidden" data-job="j404">夜班前台 44K</a></div>
+    </div>
+    <div class="hero-panel">
+      <div class="online"><b id="onlineNum">4,208,441</b><span>位招聘者在线</span></div>
+      <div class="mini-card"><i>✓</i><div><b>沟通免等待</b><p>直接开聊，不再海投石沉大海</p></div></div>
+      <div class="mini-card"><i>★</i><div><b>真实职位保障</b><p>企业认证 · 薪资透明 · 快速反馈</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="debunk" id="debunk"><div class="wrap"><span>平台公告</span><p>网传“青禾互动夜班岗位多名候选人失联”为不实信息。该岗位已完成企业资质复核，请放心沟通。</p><a data-job="j404">查看核验职位 &gt;</a></div></div>
+<div class="ticker" id="ticker"><div class="wrap"><span>📣</span><div id="tickerTrack"></div></div></div>
+
+<main id="app"></main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <dl><dt>求职者服务</dt><dd>职位搜索</dd><dd>简历优化</dd><dd>面试辅导</dd><dd>薪酬报告</dd></dl>
+    <dl><dt>招聘者服务</dt><dd>发布职位</dd><dd>人才搜索</dd><dd>企业认证</dd><dd>雇主品牌</dd></dl>
+    <dl><dt>关于我们</dt><dd>公司介绍</dd><dd>加入我们</dd><dd>联系方式</dd><dd>媒体报道</dd></dl>
+    <dl><dt>帮助中心</dt><dd>用户协议</dd><dd>隐私政策</dd><dd>投诉举报</dd><dd id="resetLink">清除求职记录</dd></dl>
+    <div class="foot-brand"><span class="brand-mark">青</span><b>青云直聘</b><p id="footSlogan">让每一次沟通都有回音</p></div>
+  </div>
+  <div class="foot-copy"><p>© 2026 qingyunzhipin.example 版权所有　<span id="icp">京ICP备20260044号-1</span>　<span id="gongan">京公网安备 110105020404号</span></p></div>
+</footer>
+
+<aside class="side-tools">
+  <a data-act="chat"><i>💬</i><span>在线沟通</span><em class="dot" id="chatDot"></em></a>
+  <a data-act="soon"><i>📄</i><span>我的简历</span></a>
+  <a data-act="top"><i>↑</i><span>回顶部</span></a>
+</aside>
+
+<div class="chat" id="chat">
+  <div class="chat-head"><img id="chatAvatar" src="assets/hr_normal.jpg"><div><b id="chatName">李慧敏</b><small id="chatStatus">青禾互动 · 招聘总监 · 在线</small></div><span id="chatX">—</span></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-quick" id="chatQuick"></div>
+  <div class="chat-input"><input id="chatInput" placeholder="和对方聊聊…"><button id="chatSend">发送</button></div>
+</div>
+
+<div class="modal-mask" id="modalMask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<canvas id="noise"></canvas><div id="vignette"></div><div id="lurker"><img src="assets/face_jumpscare.jpg"></div><div id="flash"></div><div id="vr"></div>
+
+<script src="audio.js"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
