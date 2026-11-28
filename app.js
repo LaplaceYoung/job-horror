@@ -99,13 +99,21 @@ function clue(tag) {
 }
 
 /* ---------- 首页 ---------- */
+const CATS = [['互联网/AI', 'Java · C/C++ · PHP'], ['电子/电气/通信', '电子工程师 · 硬件工程师'], ['产品', '产品经理 · 产品助理'], ['客服/运营', '客服专员 · 运营'], ['销售', '销售专员 · 电话销售'], ['人力/行政/法务', 'HR · 行政 · 法务'], ['财务/审计/税务', '会计 · 审计'], ['技工/普工', '普工 · 包装工'], ['生产/制造', '普工/操作工 · 学徒工']];
+function catFlyout(i) {
+  const [name, small] = CATS[i] || CATS[0];
+  if (i === 0) return `<h4>${name}</h4>` + [['后端开发','Java　C/C++　PHP　Python　C#　Golang　Node.js　全栈工程师'],['前端/移动开发','前端开发工程师　Android　iOS　U3D　UE4　鸿蒙开发工程师'],['测试','测试工程师　软件测试　自动化测试　功能测试　性能测试'],['运维/技术支持','运维工程师　IT技术支持　网络工程师　系统工程师'],['人工智能','图像算法　自然语言处理　大模型算法　数据挖掘　推荐算法'],['销售技术支持','售前技术支持　售后技术支持　客户成功']].map(x=>`<div class="fly-row"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('');
+  const roles = small.split('·').map(x => x.trim()).filter(Boolean);
+  const wide = roles.join('　');
+  return `<h4>${name}</h4>` + [['热门岗位', `${wide}　${name}专员　${name}主管`],['高薪机会', `${roles[roles.length-1]||name}　资深${roles[0]||name}　${name}经理`],['经验不限', `${roles[0]||name}助理　${name}实习生　初级${roles[0]||name}`],['就近热招', `${cityAreas()[0]}${roles[0]||name}　${cityAreas()[1]||''}${name}专员`]].map(x=>`<div class="fly-row"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('');
+}
 function home() {
   const jobs = [...NORMAL_JOBS];
   if (S.lv >= 1 || S.ended) jobs.unshift(CURSED); else jobs.splice(2, 0, CURSED);
   const showCursed = S.lv >= 1 || S.ended;
   app.innerHTML = `<div class="wrap">
     <div class="home-cats">
-      <div class="cat-menu">${[['互联网/AI', 'Java · C/C++ · PHP'], ['电子/电气/通信', '电子工程师 · 硬件工程师'], ['产品', '产品经理 · 产品助理'], ['客服/运营', '客服专员 · 运营'], ['销售', '销售专员 · 电话销售'], ['人力/行政/法务', 'HR · 行政 · 法务'], ['财务/审计/税务', '会计 · 审计'], ['技工/普工', '普工 · 包装工'], ['生产/制造', '普工/操作工 · 学徒工']].map(x => `<div class="cat-row" data-go="#/jobs"><span>${x[0]}</span><small>${x[1]}</small></div>`).join('')}<div class="cat-page">1 / 3 <b>‹</b><b>›</b></div><div class="cat-flyout"><h4>互联网/AI</h4>${[['后端开发','Java　C/C++　PHP　Python　C#　Golang　Node.js　全栈工程师'],['前端/移动开发','前端开发工程师　Android　iOS　U3D　UE4　鸿蒙开发工程师'],['测试','测试工程师　软件测试　自动化测试　功能测试　性能测试'],['运维/技术支持','运维工程师　IT技术支持　网络工程师　系统工程师'],['人工智能','图像算法　自然语言处理　大模型算法　数据挖掘　推荐算法'],['销售技术支持','售前技术支持　售后技术支持　客户成功']].map(x=>`<div class="fly-row"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div></div>
+      <div class="cat-menu">${CATS.map((x, i) => `<div class="cat-row" data-cat="${i}" data-go="#/jobs"><span>${x[0]}</span><small>${x[1]}</small></div>`).join('')}<div class="cat-page">1 / 3 <b>‹</b><b>›</b></div><div class="cat-flyout" id="catFlyout">${catFlyout(0)}</div></div>
       <div class="banner-area" id="bannerArea">
         <div class="promo p1" data-go="${S.lv >= 2 ? '#/job/j404' : '#/jobs'}"><img class="promo-art" src="${A('promo_spring')}"><small>直聘热招</small><b>${S.lv >= 2 ? '夜班高薪岗，只等你入职' : '春招人才行动季'}</b><p>${S.lv >= 2 ? '44K·14薪 · 今晚面试 · 入职即转正' : '每天更新优质岗位，求职季简历直达招聘方'}</p><i>急招</i></div>
         <div class="promo p2" data-act="soon"><img class="promo-art" src="${A('promo_resume')}"><small>直聘简历</small><b>写好简历 找好工作</b><p>免费诊断 · 海量模板 · 智能润色</p><i>优化</i></div>
@@ -125,6 +133,8 @@ function home() {
     const flash = () => { const im = $('.job-card[data-job="j404"] .avatar img'); if (!im) return; im.src = A('hr_ghost'); setTimeout(() => { if (document.contains(im)) im.src = A('hr_normal'); }, 360); home._peek = setTimeout(flash, 4200 + Math.random() * 3500); };
     home._peek = setTimeout(flash, 3500);
   }
+  const fly = $('#catFlyout');
+  $$('.cat-row').forEach(row => row.addEventListener('mouseenter', () => { if (fly) fly.innerHTML = catFlyout(+row.dataset.cat); }));
 }
 
 /* ---------- 职位列表 ---------- */
