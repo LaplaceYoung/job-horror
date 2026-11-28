@@ -1,0 +1,40 @@
+{
+  "kind": "horror-site-template",
+  "version": 1,
+  "name": "Ordinary Website Horror Game Template",
+  "description": "Reusable static template for building an original browser horror game disguised as a high-trust ordinary website.",
+  "entrypoints": {
+    "demo": "index.html",
+    "theme": "theme.config.js",
+    "ordinaryUi": ["app.js", "css/site.css"],
+    "horrorEngine": ["js/horror-core.js", "css/horror.css", "js/audio.js"],
+    "agentInstructions": "AGENTS.md",
+    "referenceExample": "examples/job-horror.md"
+  },
+  "inputs": {
+    "targetWebsiteUrl": "Ordinary website whose structure and interaction density should be analyzed",
+    "theme": "Optional domain-specific horror premise chosen by the user or agent",
+    "city": "Optional city used for localized fictional details",
+    "deploymentTarget": "Static host requested by the user"
+  },
+  "requiredFeatures": [
+    "believable ordinary website at lv0",
+    "five-stage lv0-lv5 progression persisted in localStorage",
+    "hash routing",
+    "at least four interactive clue systems",
+    "stage-aware fake chat persona",
+    "procedural Web Audio horror sound",
+    "full-site corruption at lv3",
+    "2D flashlight pseudo-VR finale",
+    "jumpscare and diegetic permanent-document ending",
+    "from query-parameter chain sharing",
+    "reset route"
+  ],
+  "safetyRules": [
+    "Do not copy target-site trademarks, logos, proprietary assets, proprietary code, or large text verbatim",
+    "Use original branding, copy, layout implementation, and media",
+    "Do not use real people, real institutions, real phone numbers, or real addresses",
+    "Login, payment, and contact forms must be fake and local-only"
+  ],
+  "recommendedAgentPrompt": "Use https://github.com/LaplaceYoung/job-horror/tree/main/template and make a horror game based on <ordinary website URL>. Follow template/AGENTS.md exactly."
+}

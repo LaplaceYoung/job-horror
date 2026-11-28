@@ -6,6 +6,7 @@
 - 模板示例：<https://laplaceyoung.github.io/job-horror/template/>
 - 模板目录：[`template/`](template/)
 - Agent 制作规范：[`template/AGENTS.md`](template/AGENTS.md)
+- 机器可读模板清单：[`template/craft.json`](template/craft.json)
 
 ## 用模板制作新恐怖游戏
 

@@ -21,7 +21,7 @@
 
 ### 给人
 
-1. 点击 GitHub 的 **Use this template** 创建副本。
+1. 复制 `template/` 目录内容到新项目根目录，或让 Agent 直接引用该目录。
 2. 修改 `theme.config.js`：站名、受害者、核心物件、图片、问题、结局条款。
 3. 用 `css/site.css` 与 `app.js` 重画目标网站的正常 UI。
 4. 替换 `assets/` 中的图片变体。
@@ -50,6 +50,7 @@ theme.config.js         主题配置：站名、鬼怪叙事、资产、VR、合
 css/site.css            普通网站 UI（应按目标网站重做）
 css/horror.css          通用恐怖覆盖层、聊天、弹窗、VR、结局
 js/horror-core.js       通用状态机和恐怖效果引擎
+craft.json              给 Agent/工具读取的机器可读模板清单
 js/audio.js             程序化 Web Audio 音效，无音频文件
 assets/                 示例图片变体（应替换为主题资产）
 examples/job-horror.md  招聘网站参考实现拆解
